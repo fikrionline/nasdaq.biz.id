@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NASDAQ Live Chart</title>
   <style>
-    body { margin: 0; font-family: sans-serif; }
-    #chart { width: 100%; height: 100%; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: sans-serif;
+    }
+    #chart {
+      width: 100%;
+      height: 100%;
+    }
   </style>
 </head>
 <body>
@@ -18,11 +25,11 @@
     new TradingView.widget({
       container_id: "chart",
       autosize: true,
-      symbol: "IC:USTEC",   // NASDAQ-100 index
-      interval: "1",          // 5-minute candles
+      symbol: "IC:USTEC",
+      interval: "5",
       timezone: "Asia/Jakarta",
-      theme: "dark",         // or "dark"
-      style: "1",             // 1 = candles, 2 = line, 3 = area
+      theme: "dark",
+      style: "1",
       locale: "en",
       allow_symbol_change: true,
       hide_side_toolbar: false
