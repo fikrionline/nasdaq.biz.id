@@ -22,16 +22,12 @@
 
   <script src="https://s3.tradingview.com/tv.js"></script>
   <script>
-    const TheQueryString = window.location.search;
-    const TheUrlParams = new URLSearchParams(TheQueryString);
-    const TheSymbol = urlParams.get('s');
+    const TheUrlParams = new URLSearchParams(window.location.search);
+    const TheSymbol = TheUrlParams.get('s');
 
-    if(TheSymbol.length) > 0 {
-      TheSymbolShow = TheSymbol;
-    } else {
-      TheSymbolShow = "IC:USTEC";
-    }
-    
+    // Use the URL value if present, otherwise fall back to the default
+    const TheSymbolShow = TheSymbol && TheSymbol.trim() !== "" ? TheSymbol.trim() : "IC:USTEC";
+
     new TradingView.widget({
       container_id: "chart",
       autosize: true,
